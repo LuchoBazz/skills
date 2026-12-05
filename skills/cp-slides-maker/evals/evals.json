@@ -1,0 +1,37 @@
+{
+  "skill_name": "cp-slides-maker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make the slides for class 6, BFS and DFS. About 100 minutes. Cover: graph representation (adjacency list vs matrix), BFS with a queue and shortest paths in unweighted graphs, recursive DFS and counting connected components, and flood fill on a grid. Add it to the landing page too.",
+      "expected_output": "src/pages/slides/06-bfs-dfs.tsx built from the template (identical CSS, SECTIONS summing to ~100 min, title + agenda, animated BFS/DFS traces synced to C++ code, checklist, practice slide) and a CLASSES entry with motif 'graph' and href '/slides/06-bfs-dfs'.",
+      "files": [],
+      "assertions": [
+        "passes check-deck.mjs (verbatim theme CSS, no colour literals, no dark:, valid registry, ≥1 animation)",
+        "type-checks under strict tsc",
+        "section minutes sum to the requested length (±10)",
+        "title slide has the clickable agenda",
+        "last slide is practice with CSES links",
+        "≥ 2 animated (useStepper) slides with code highlighted in sync",
+        "slide text is in English",
+        "landing-page entry: correct href, slides = SLIDES.length, minutes = sum"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "necesito las diapositivas de la clase 3: sorting y binary search. custom comparators, lower_bound / upper_bound, y binary search on the answer. unos 95 min. el resto del sitio esta en ingles asi que las slides tambien",
+      "expected_output": "src/pages/slides/03-binary-search.tsx in English, built from the template, with an animated binary search trace (lo/hi/mid on an ArraySVG synced to code), a binary-search-on-the-answer slide, sections summing to ~95 min, practice slide, and the planned CLASSES entry (id 3, motif 'bars') un-commented/updated.",
+      "files": [],
+      "assertions": [
+        "passes check-deck.mjs (verbatim theme CSS, no colour literals, no dark:, valid registry, ≥1 animation)",
+        "type-checks under strict tsc",
+        "section minutes sum to the requested length (±10)",
+        "title slide has the clickable agenda",
+        "last slide is practice with CSES links",
+        "≥ 2 animated (useStepper) slides with code highlighted in sync",
+        "slide text is in English",
+        "landing-page entry: correct href, slides = SLIDES.length, minutes = sum"
+      ]
+    }
+  ]
+}
