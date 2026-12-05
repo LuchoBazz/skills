@@ -43,6 +43,7 @@ skills/
 | [docusaurus-search-local](skills/docusaurus-search-local/SKILL.md) | Adds fully offline local full-text search to a Docusaurus v2/v3 + TypeScript project using `@easyops-cn/docusaurus-search-local`, with typed config and no external search service. |
 | [docusaurus-bun-setup](skills/docusaurus-bun-setup/SKILL.md) | Sets up Bun as the package manager and runtime for a Docusaurus v2/v3 + TypeScript project — installs Bun, migrates lockfile, configures `package.json`, pins the version locally and in CI (GitHub Actions). |
 | [ielts-listening-generator](skills/ielts-listening-generator/SKILL.md) | Generate one authentic IELTS Listening section at a time — a spoken transcript plus a ready-to-render Gemini multi-speaker TTS config. |
+| [cp-slides-maker](skills/cp-slides-maker/SKILL.md) | Builds interactive lecture slide decks for the cp-slides repository (Docusaurus + React/TSX + Tailwind) in the house style: shared deck chassis, light/dark theme, C++ code highlighting synced with step-by-step animations, and the standard title → sections → checklist → practice structure. |
 
 ---
 
