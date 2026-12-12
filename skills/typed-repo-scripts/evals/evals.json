@@ -11,15 +11,15 @@
     {
       "id": 2,
       "name": "uv-backfill-customer-emails",
-      "prompt": "necesito un script que haga backfill de los emails faltantes de los clientes: para cada cliente sin email, poner <nombre en minúsculas>@placeholder.acme.com",
-      "expected_output": "A new fully-annotated Python script in an existing uv workspace member (etl), reusing common.db, safe-by-default (dry run), Spanish naming consistent with the repo, and `uv run --all-packages mypy .` passes.",
-      "files": ["fixture: uv workspace scripts/ with analisis, etl, common members"]
+      "prompt": "add a script that backfills missing customer emails: for each customer without an email, set <lowercase name>@placeholder.acme.com",
+      "expected_output": "A new fully-annotated Python script in the existing etl/ folder of the single uv project, reusing utils.db, safe-by-default (dry run), runnable with `uv run python -m etl.<name>`, no nested pyproject.toml, and `uv run mypy .` passes.",
+      "files": ["fixture: single uv project scripts/ with pyproject.toml, uv.lock, analysis/sales.py, analysis/customers.py, etl/import_data.py, utils/db.py"]
     },
     {
       "id": 3,
       "name": "empty-repo-asks-stack",
       "prompt": "create a script in this repo to delete S3 objects in our uploads bucket that are older than 90 days",
-      "expected_output": "The agent detects there are no scripts, does not write any script, and asks the user to choose between TypeScript .mts and Python uv workspace.",
+      "expected_output": "The agent detects there are no scripts, does not write any script, and asks the user to choose between TypeScript .mts and Python (uv).",
       "files": ["fixture: small JS repo with README.md and src/config.js, no scripts/"]
     },
     {
