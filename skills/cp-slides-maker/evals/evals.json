@@ -7,7 +7,7 @@
       "expected_output": "src/pages/slides/06-bfs-dfs.tsx built from the template (identical CSS, SECTIONS summing to ~100 min, title + agenda, animated BFS/DFS traces synced to C++ code, checklist, practice slide) and a CLASSES entry with motif 'graph' and href '/slides/06-bfs-dfs'.",
       "files": [],
       "assertions": [
-        "passes check-deck.mjs (verbatim theme CSS, no colour literals, no dark:, valid registry, ≥1 animation)",
+        "passes check-deck.mts (verbatim theme CSS, no colour literals, no dark:, valid registry, ≥1 animation)",
         "type-checks under strict tsc",
         "section minutes sum to the requested length (±10)",
         "title slide has the clickable agenda",
@@ -23,7 +23,7 @@
       "expected_output": "src/pages/slides/03-binary-search.tsx in English, built from the template, with an animated binary search trace (lo/hi/mid on an ArraySVG synced to code), a binary-search-on-the-answer slide, sections summing to ~95 min, practice slide, and the planned CLASSES entry (id 3, motif 'bars') un-commented/updated.",
       "files": [],
       "assertions": [
-        "passes check-deck.mjs (verbatim theme CSS, no colour literals, no dark:, valid registry, ≥1 animation)",
+        "passes check-deck.mts (verbatim theme CSS, no colour literals, no dark:, valid registry, ≥1 animation)",
         "type-checks under strict tsc",
         "section minutes sum to the requested length (±10)",
         "title slide has the clickable agenda",

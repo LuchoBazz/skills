@@ -27,7 +27,7 @@ All paths below are relative to the repo root.
 | Notes | no speaker notes. The `Note` caption under each animation carries the narration |
 
 Don't add dependencies. Everything a deck needs is already in `package.json`, and
-`scripts/check-deck.mjs` rejects imports other than `react` and `lucide-react`.
+`skills/cp-slides-maker/scripts/check-deck.mts` rejects imports other than `react` and `lucide-react`.
 
 ## Workflow
 
@@ -96,12 +96,21 @@ if it pointed at this class.
 
 ### 5. Verify
 ```bash
-node skills/cp-slides-maker/scripts/check-deck.mjs src/pages/slides/NN-slug.tsx   # house rules
+node skills/cp-slides-maker/scripts/check-deck.mts src/pages/slides/NN-slug.tsx   # house rules
 npm run typecheck                                                              # tsc, strict
 npm run build                                                                  # static build; catches SSR (window) errors
 npm run start                                                                  # dev server
 ```
-Open `http://localhost:3000/cp-slides/slides/NN-slug`. Step through every slide in **both themes**
+`check-deck.mts` is a typed script that Node runs directly (type stripping, no build step), so it
+needs **Node ≥ 22.18**. It takes one argument, the deck path, and exits 0 when the deck passes, 1 when
+a rule fails (each failure is printed) and 2 when the argument is missing. It needs no install to run.
+To change it, run `npm install` once in `skills/cp-slides-maker/scripts/`, then `npm run typecheck`
+there (strict `tsc`, must report zero errors).
+Open `http://localhost:3000/cp-slides/slides/NN-slug`. To find overflow automatically, run
+`skills/cp-slides-maker/scripts/audit-overflow.js` on that page in each theme: paste it into the browser
+console, or pass it to Chrome DevTools MCP `evaluate_script` as `sourcePath`. It returns
+`{ slides, theme, problems }`, and an empty `problems` list means everything fits. It stays plain
+JavaScript because it runs in the page, not in Node, so it is not type-checked. Step through every slide in **both themes**
 (press **T**). Play every animation to the end and try every preset. Look for text that
 overflows its panel or the 1280×720 stage. Content must fit without scrolling: if it doesn't, split
 the slide or shrink the font within the ranges below. `npm run deploy` publishes to GitHub Pages;
