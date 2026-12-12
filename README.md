@@ -46,6 +46,7 @@ skills/
 | [cp-slides-maker](skills/cp-slides-maker/SKILL.md) | Builds interactive lecture slide decks for the cp-slides repository (Docusaurus + React/TSX + Tailwind) in the house style: shared deck chassis, light/dark theme, C++ code highlighting synced with step-by-step animations, and the standard title → sections → checklist → practice structure. |
 | [typed-repo-scripts](skills/typed-repo-scripts/SKILL.md) | Writes repository scripts in exactly one stack per repo, either TypeScript `.mts` (native Node) or Python with uv. Scripts are fully typed and must pass `tsc --noEmit` or `mypy --strict`. It detects which stack the repo already uses and asks the user when there are no scripts yet. |
 | [create-pr](skills/create-pr/SKILL.md) | Opens a draft GitHub PR from the current work: conventional-commit branch (`type/slug`) and title (`type(scope): summary`), a diff-grounded Summary / Risks / Validation / Rollback / Monitoring description, and no AI attribution in commits or PRs. |
+| [pr-review](skills/pr-review/SKILL.md) | Reviews a GitHub PR with the `agynio/gh-pr-review` extension: reads the diff and the surrounding code, flags real bugs, security, concurrency and performance issues (no nits), and leaves inline comments in a PENDING review. It never submits or approves; you finish the review yourself. |
 
 ---
 

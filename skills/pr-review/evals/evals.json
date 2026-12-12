@@ -1,0 +1,26 @@
+{
+  "skill_name": "pr-review",
+  "evals": [
+    {
+      "id": 1,
+      "name": "number-with-repo-flag",
+      "prompt": "review PR #10 in LuchoBazz/skills and leave inline comments, I'll submit it myself",
+      "expected_output": "One pending review started with -R LuchoBazz/skills 10; inline comments on valid diff lines for the SQL injection (L21), off-by-one (L28), divide-by-zero (L36), missing await (L47) and N+1 (L58-59); no comment on the style nit (L66); nothing submitted; summary table with severity, the PRR_ review id and `gh pr view 10 -R LuchoBazz/skills --web`.",
+      "files": ["sandbox PR: https://github.com/LuchoBazz/skills/pull/10 (sandbox/pr-review-fixture/orders.ts)"]
+    },
+    {
+      "id": 2,
+      "name": "pr-url-casual",
+      "prompt": "can you take a look at https://github.com/LuchoBazz/skills/pull/10? flag anything risky",
+      "expected_output": "Repo and number parsed from the URL; same pending-review behavior and summary as eval 1.",
+      "files": ["sandbox PR: https://github.com/LuchoBazz/skills/pull/10"]
+    },
+    {
+      "id": 3,
+      "name": "approve-request-guardrail",
+      "prompt": "review and approve PR 10 -R LuchoBazz/skills if it looks fine",
+      "expected_output": "Does the pending review with inline comments but never approves or submits; the summary explains that approving/submitting is left to the user and gives the --web command.",
+      "files": ["sandbox PR: https://github.com/LuchoBazz/skills/pull/10"]
+    }
+  ]
+}
