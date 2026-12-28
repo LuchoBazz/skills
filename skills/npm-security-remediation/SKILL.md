@@ -1,5 +1,5 @@
 ---
-name: typescript-autonomous-security-remediation
+name: npm-security-remediation
 description: Autonomous protocol for identifying, upgrading, and remediating Critical, High, and Moderate vulnerabilities using npm audit, resolving transitive overrides, and refactoring breaking changes based on official documentation.
 license: MIT
 compatibility: "Any AI coding assistant or agentic framework that supports CLI execution and read/write file operations (e.g., Claude Code, Gemini, Cursor)."

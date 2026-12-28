@@ -1,5 +1,5 @@
 ---
-name: typescript-utility-best-practices
+name: ts-es-toolkit
 description: Enforces the use of es-toolkit for standard utility operations based on the official documentation at https://es-toolkit.dev/ to prevent code duplication and optimize bundle performance.
 license: MIT
 compatibility: "Any AI coding assistant or agentic framework that supports CLI execution and read/write file operations (e.g., Claude Code, Gemini, Cursor)."

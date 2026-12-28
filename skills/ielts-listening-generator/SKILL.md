@@ -2,7 +2,7 @@
 name: ielts-listening-generator
 description: Generate one authentic IELTS Listening section at a time — a spoken transcript plus a ready-to-render Gemini multi-speaker TTS config. Use this skill whenever the user wants IELTS Listening material, listening practice audio scripts, a mock listening recording, or a Section 1 / 2 / 3 / 4 transcript, or wants to turn topic parameters into a listening recording script. Trigger it even when the user only says things like "make an IELTS listening exercise", "write a Section 3 script", or "generate listening audio content", without naming every detail.
 license: MIT
-compatibility: "Claude Code, Cursor, or any agentic coding assistant with file read/write and terminal access inside a Docusaurus TypeScript project."
+compatibility: "Any AI coding assistant or agentic framework that supports CLI execution and read/write file operations (e.g., Claude Code, Gemini, Cursor)."
 metadata:
   author: Luis Miguel Báez (LuchoBazz)
   version: "1.0"

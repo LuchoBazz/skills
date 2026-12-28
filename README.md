@@ -21,7 +21,7 @@ Skills follow the [Agent Skills Specification](https://agentskills.io/specificat
 ```
 skills/
 ├── skills/                        # All skill definitions
-│   └── typescript-test-formatter/ # Skill: TypeScript data-driven test formatting
+│   └── ts-data-driven-tests/      # Skill: TypeScript data-driven test conventions
 │       └── SKILL.md
 ├── spec/
 │   └── agent-skills-spec.md       # Reference to the Agent Skills Specification
@@ -36,17 +36,17 @@ skills/
 
 | Skill | Description |
 |-------|-------------|
-| [prompt-clarifier](skills/prompt-clarifier/SKILL.md) | Analyzes prompts, specifications, and instruction documents for ambiguities, generating a targeted Q&A template to refine requirements before execution. |
-| [typescript-autonomous-security-remediation](skills/typescript-autonomous-security-remediation/SKILL.md) | Autonomous protocol for identifying, upgrading, and remediating Critical, High, and Moderate vulnerabilities using npm audit, resolving transitive overrides, and refactoring breaking changes based on official documentation. |
-| [typescript-test-formatter](skills/typescript-test-formatter/SKILL.md) | Enforces a strict data-driven test structure using `describe.each` and mandates modular, composable test data generation with `@faker-js/faker` under `test/examples/`. |
-| [typescript-utility-best-practices](skills/typescript-utility-best-practices/SKILL.md) | Enforces the use of `es-toolkit` for standard utility operations to prevent code duplication and optimize bundle performance. |
-| [docusaurus-search-local](skills/docusaurus-search-local/SKILL.md) | Adds fully offline local full-text search to a Docusaurus v2/v3 + TypeScript project using `@easyops-cn/docusaurus-search-local`, with typed config and no external search service. |
-| [docusaurus-bun-setup](skills/docusaurus-bun-setup/SKILL.md) | Sets up Bun as the package manager and runtime for a Docusaurus v2/v3 + TypeScript project — installs Bun, migrates lockfile, configures `package.json`, pins the version locally and in CI (GitHub Actions). |
-| [ielts-listening-generator](skills/ielts-listening-generator/SKILL.md) | Generate one authentic IELTS Listening section at a time — a spoken transcript plus a ready-to-render Gemini multi-speaker TTS config. |
-| [cp-slides-maker](skills/cp-slides-maker/SKILL.md) | Builds interactive lecture slide decks for the cp-slides repository (Docusaurus + React/TSX + Tailwind) in the house style: shared deck chassis, light/dark theme, C++ code highlighting synced with step-by-step animations, and the standard title → sections → checklist → practice structure. |
-| [typed-repo-scripts](skills/typed-repo-scripts/SKILL.md) | Writes repository scripts in exactly one stack per repo, either TypeScript `.mts` (native Node) or Python with uv. Scripts are fully typed and must pass `tsc --noEmit` or `mypy --strict`. It detects which stack the repo already uses and asks the user when there are no scripts yet. |
 | [git-pr-creation](skills/git-pr-creation/SKILL.md) | Opens a draft GitHub PR from the current work: conventional-commit branch (`type/slug`) and title (`type(scope): summary`), a diff-grounded Summary / Risks / Validation / Rollback / Monitoring description, and no AI attribution in commits or PRs. |
 | [git-pr-review](skills/git-pr-review/SKILL.md) | Reviews a GitHub PR with the `agynio/gh-pr-review` extension: reads the diff and the surrounding code, flags real bugs, security, concurrency and performance issues (no nits), and leaves inline comments in a PENDING review. It never submits or approves; you finish the review yourself. |
+| [ts-data-driven-tests](skills/ts-data-driven-tests/SKILL.md) | Enforces a strict data-driven test structure using `describe.each` and mandates modular, composable test data generation with `@faker-js/faker` under `test/examples/`. |
+| [ts-es-toolkit](skills/ts-es-toolkit/SKILL.md) | Enforces the use of `es-toolkit` for standard utility operations to prevent code duplication and optimize bundle performance. |
+| [npm-security-remediation](skills/npm-security-remediation/SKILL.md) | Autonomous protocol for identifying, upgrading, and remediating Critical, High, and Moderate vulnerabilities using npm audit, resolving transitive overrides, and refactoring breaking changes based on official documentation. |
+| [docusaurus-search-local](skills/docusaurus-search-local/SKILL.md) | Adds fully offline local full-text search to a Docusaurus v2/v3 + TypeScript project using `@easyops-cn/docusaurus-search-local`, with typed config and no external search service. |
+| [docusaurus-bun-setup](skills/docusaurus-bun-setup/SKILL.md) | Sets up Bun as the package manager and runtime for a Docusaurus v2/v3 + TypeScript project — installs Bun, migrates lockfile, configures `package.json`, pins the version locally and in CI (GitHub Actions). |
+| [prompt-clarifier](skills/prompt-clarifier/SKILL.md) | Analyzes prompts, specifications, and instruction documents for ambiguities, generating a targeted Q&A template to refine requirements before execution. |
+| [typed-repo-scripts](skills/typed-repo-scripts/SKILL.md) | Writes repository scripts in exactly one stack per repo, either TypeScript `.mts` (native Node) or Python with uv. Scripts are fully typed and must pass `tsc --noEmit` or `mypy --strict`. It detects which stack the repo already uses and asks the user when there are no scripts yet. |
+| [cp-slides-maker](skills/cp-slides-maker/SKILL.md) | Builds interactive lecture slide decks for the cp-slides repository (Docusaurus + React/TSX + Tailwind) in the house style: shared deck chassis, light/dark theme, C++ code highlighting synced with step-by-step animations, and the standard title → sections → checklist → practice structure. |
+| [ielts-listening-generator](skills/ielts-listening-generator/SKILL.md) | Generate one authentic IELTS Listening section at a time — a spoken transcript plus a ready-to-render Gemini multi-speaker TTS config. |
 | [personal-advisor](skills/personal-advisor/SKILL.md) | Advises on career, relationships, fitness, health, daily choices and personal finance, spotting blind spots and cross-domain trade-offs. Replies in B1-B2 English, asks questions only when stakes are high, and keeps optional notes across sessions. |
 
 ---

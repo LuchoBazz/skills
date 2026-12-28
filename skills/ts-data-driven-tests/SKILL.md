@@ -1,5 +1,5 @@
 ---
-name: typescript-test-formatter
+name: ts-data-driven-tests
 description: Enforces a strict data-driven test structure using describe.each and mandates modular, composable test data generation with @faker-js/faker under test/examples/.
 license: MIT
 compatibility: "Any AI coding assistant or agentic framework that supports CLI execution and read/write file operations (e.g., Claude Code, Gemini, Cursor)."
