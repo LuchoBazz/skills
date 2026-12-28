@@ -74,3 +74,25 @@ npx skills add addyosmani/agent-skills
 # Single skill
 npx skills add addyosmani/agent-skills --skill <skill-name>
 ```
+
+---
+
+### [ECC](https://github.com/affaan-m/ECC)
+Agent harness performance system — skills, agents, commands, hooks, memory and security tooling for Claude Code, Codex, Cursor, Opencode and more. MIT licensed.
+
+**Install:**
+```text
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+```
+Or guided setup: `npx ecc-universal@2.2.3 setup` (Node 18+). Pick one method, don't stack installs.
+
+---
+
+### [superpowers](https://github.com/obra/superpowers)
+Agentic skills framework and software development methodology — brainstorming, planning, TDD, systematic debugging, code review and subagent-driven development as composable skills.
+
+**Install:**
+```text
+/plugin install superpowers@claude-plugins-official
+```
