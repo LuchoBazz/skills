@@ -23,6 +23,8 @@ skills/
 ├── skills/                        # All skill definitions
 │   └── ts-data-driven-tests/      # Skill: TypeScript data-driven test conventions
 │       └── SKILL.md
+├── agents/                        # Subagent definitions
+│   └── code-simplifier.md
 ├── spec/
 │   └── agent-skills-spec.md       # Reference to the Agent Skills Specification
 ├── template/
@@ -48,6 +50,16 @@ skills/
 | [cp-slides-maker](skills/cp-slides-maker/SKILL.md) | Builds interactive lecture slide decks for the cp-slides repository (Docusaurus + React/TSX + Tailwind) in the house style: shared deck chassis, light/dark theme, C++ code highlighting synced with step-by-step animations, and the standard title → sections → checklist → practice structure. |
 | [ielts-listening-generator](skills/ielts-listening-generator/SKILL.md) | Generate one authentic IELTS Listening section at a time — a spoken transcript plus a ready-to-render Gemini multi-speaker TTS config. |
 | [personal-advisor](skills/personal-advisor/SKILL.md) | Advises on career, relationships, fitness, health, daily choices and personal finance, spotting blind spots and cross-domain trade-offs. Replies in B1-B2 English, asks questions only when stakes are high, and keeps optional notes across sessions. |
+
+---
+
+## Available Agents
+
+An **agent** is a subagent definition (`.md` with frontmatter: `name`, `description`, `tools`, `model`) that Claude Code can delegate work to.
+
+| Agent | Description |
+|-------|-------------|
+| [code-simplifier](agents/code-simplifier.md) | Simplifies and refines code for clarity, consistency and maintainability while preserving behavior. Focuses on recently modified code unless told otherwise. |
 
 ---
 
