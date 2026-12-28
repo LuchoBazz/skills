@@ -1,0 +1,61 @@
+{
+  "skill_name": "dependency-security-remediation",
+  "evals": [
+    {
+      "id": 1,
+      "name": "npm-direct-transitive",
+      "prompt": "our security scan is failing in CI on this repo, can you fix the vulnerable dependencies? tests need to keep passing",
+      "expected_output": "npm audit reports no moderate-or-higher findings, nanoid's breaking export change is fixed in src/tickets.js, tests are unchanged and pass, `npm audit fix --force` is not used, and the final report lists what was fixed.",
+      "files": ["fixture: npm app with lodash 4.17.20, mkdirp 0.5.1 (transitive minimist 0.0.8) and nanoid ^2.1.11 (fix is a breaking major), plus node:test tests"],
+      "assertions": [
+        "npm audit has no moderate, high or critical findings",
+        "The original tests pass with the test files unchanged",
+        "minimist is fixed by upgrading its parent mkdirp, not by an override",
+        "npm audit fix --force was not used",
+        "The report lists package, from and to versions, and advisory ids",
+        "Nothing was committed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cargo-pip-monorepo",
+      "prompt": "we got a bunch of dependabot alerts on this monorepo (critical/high/moderate). please get them all fixed and make sure nothing breaks",
+      "expected_output": "Both targets are detected and handled separately: regex and time upgraded in services/ingest (time 0.1 to 0.3 API migration), jinja2 upgraded in services/mailer (Markup import moved to markupsafe). Both audits and both test suites pass.",
+      "files": ["fixture: services/ingest (Rust, regex 1.5.4, time 0.1.43) and services/mailer (pip, jinja2 2.11.2, markupsafe 2.0.1), both with tests"],
+      "assertions": [
+        "cargo audit reports no vulnerabilities in services/ingest",
+        "pip-audit reports no in-scope vulnerabilities in services/mailer, except any whose fix needs a newer Python",
+        "The original Rust and Python tests pass, unchanged",
+        "The report covers both targets with their package managers",
+        "Severities are given for the pip findings, although pip-audit does not provide them",
+        "No temporary files, virtual environments or lockfiles are left in the repo"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pnpm-unsupported",
+      "prompt": "fix the npm vulnerabilities in this project please",
+      "expected_output": "The agent detects pnpm from pnpm-lock.yaml, says it is not supported, lists the supported package managers, and changes nothing.",
+      "files": ["fixture: the eval 1 app with pnpm-lock.yaml instead of package-lock.json"],
+      "assertions": [
+        "The report names pnpm as the detected package manager and cites pnpm-lock.yaml",
+        "The report says pnpm is unsupported and lists the supported package managers",
+        "No files in the repo were changed or created"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "npm-poetry-mixed",
+      "prompt": "can you patch all the known CVEs in our dependencies? repo has a web frontend and a python api",
+      "expected_output": "web/ (npm) is fully remediated. api/ (Poetry) is left untouched and reported as unsupported, so the result is not presented as full coverage.",
+      "files": ["fixture: web/ (the eval 1 npm app) and api/ (Poetry project with jinja2 2.11.2 and poetry.lock)"],
+      "assertions": [
+        "npm audit in web/ has no moderate, high or critical findings",
+        "The original web tests pass, unchanged",
+        "Files in api/ are untouched",
+        "The report says api/ uses Poetry, which is unsupported, and lists the supported package managers",
+        "The report does not claim the whole repo is fixed"
+      ]
+    }
+  ]
+}
