@@ -52,6 +52,7 @@ skills/
 | [personal-advisor](skills/personal-advisor/SKILL.md) | Advises on career, relationships, fitness, health, daily choices and personal finance, spotting blind spots and cross-domain trade-offs. Replies in B1-B2 English, asks questions only when stakes are high, and keeps optional notes across sessions. |
 | [outcome-roadmap-planner](skills/outcome-roadmap-planner/SKILL.md) | Turns a big idea into an incremental plan of usable releases (skateboard → bicycle → car). Each release works end to end, separates stable core from disposable scaffold, budgets replacement cost and adaptation margin, and re-plans when feedback invalidates an assumption. |
 | [coding-conventions](skills/coding-conventions/SKILL.md) | Applies my personal coding conventions for the language being worked on (TypeScript and Rust so far). Detects the language and loads only its reference file; adding a language takes one new file and one routing row. |
+| [trusted-libraries](skills/trusted-libraries/SKILL.md) | Chooses, installs and updates dependencies safely: reuses what the project has, then the standard library, then a vetted npm/Cargo catalog, and asks when two options compete. Installs only stable releases at least 7 days old (security fixes skip the wait) and preserves lockfiles. Adding a language takes one new file and one routing row, plus a registry entry in its script if the registry is new. |
 
 ---
 
