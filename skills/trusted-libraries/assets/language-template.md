@@ -1,6 +1,6 @@
 ---
 language: <Language name>
-registry: <key in ECOSYSTEMS in scripts/latest_stable.py, or none>
+registry: <key in ECOSYSTEMS in scripts/utils/registry.py, or none>
 verified: <YYYY-MM-DD>
 ---
 

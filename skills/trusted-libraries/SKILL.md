@@ -47,14 +47,15 @@ A library the user names explicitly wins over this order. Use it, and mention a 
 
 ### 3. Resolve the version
 
-Never write a version from memory. Use the script, which applies the version policy below. The path is relative to this skill's folder:
+Never write a version from memory. Use the script, which applies the version policy below. Run it as a module from this skill's `scripts/` folder, which is a uv project:
 
 ```bash
-python3 scripts/latest_stable.py npm zod pino --runtime 22.17.0
-python3 scripts/latest_stable.py cargo serde tokio --runtime 1.88.0
+cd scripts
+uv run python -m versions.latest_stable npm zod pino --runtime 22.17.0
+uv run python -m versions.latest_stable cargo serde tokio --runtime 1.88.0
 ```
 
-`--runtime` is the project's language or runtime version, such as Node.js or Rust. `--below 7.0.0` caps the major, for when a peer dependency or an existing major requires it. Read the notes it prints: they report withheld releases, peer dependencies, install scripts and advisories. If Python or the network is unavailable, use the manual commands in the language file. If the version cannot be checked at all, say so rather than guessing a number.
+`--runtime` is the project's language or runtime version, such as Node.js or Rust. `--below 7.0.0` caps the major, for when a peer dependency or an existing major requires it. Read the notes it prints: they report withheld releases, peer dependencies, install scripts and advisories. If uv or the network is unavailable, use the manual commands in the language file. If the version cannot be checked at all, say so rather than guessing a number.
 
 ### 4. Install without disturbing the lockfile
 

@@ -1,27 +1,26 @@
-#!/usr/bin/env python3
 """Check the language catalogs of the trusted-libraries skill.
 
-    check_catalog.py            structure, links and registration in SKILL.md
-    check_catalog.py --online   also look up every catalog package
+Run from scripts/:
+    uv run python -m catalog.check_catalog            structure, links and registration in SKILL.md
+    uv run python -m catalog.check_catalog --online   also look up every catalog package
 
-Errors make the exit status 1. Warnings need a human decision.
+Read-only. Errors make the exit status 1. Warnings need a human decision.
 """
-
-from __future__ import annotations
 
 import argparse
 import re
 import sys
-from datetime import date, datetime, timezone
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Final
 
-sys.dont_write_bytecode = True  # keep __pycache__ out of the skill folder
+from utils.registry import ADVISORIES_UNCHECKED, ECOSYSTEMS, Limits, resolve_safely
 
-from latest_stable import ADVISORIES_UNCHECKED, ECOSYSTEMS, resolve_safely
-
-ROOT = Path(__file__).resolve().parent.parent
-HEADER_KEYS = ("language", "registry", "verified")
-SECTIONS = (
+ROOT: Final = Path(__file__).resolve().parents[2]  # the skill folder
+HEADER_KEYS: Final = ("language", "registry", "verified")
+SECTIONS: Final = (
     "Project facts",
     "Standard library first",
     "Catalog",
@@ -29,8 +28,8 @@ SECTIONS = (
     "Commands",
     "Known traps",
 )
-QUIET_DAYS = 548  # about 18 months
-PLACEHOLDER = re.compile(
+QUIET_DAYS: Final = 548  # about 18 months
+PLACEHOLDER: Final = re.compile(
     r"<(?:need|package(?:-[ab])?|[Tt]opic|condition|command|YYYY-MM-DD|Language name)>"
 )
 
@@ -50,7 +49,7 @@ def section(text: str, title: str) -> str:
 
 def table_cells(text: str, column: int) -> list[str]:
     """Return one column of every table in the text, without header rows."""
-    cells = []
+    cells: list[str] = []
     in_body = False
     for line in text.splitlines():
         if not line.startswith("|"):
@@ -73,12 +72,12 @@ def anchors(text: str) -> set[str]:
 
 
 def check_structure(path: Path, text: str, skill: str) -> list[str]:
-    errors = []
+    errors: list[str] = []
     header = read_header(text)
     errors += [f"header has no '{key}'" for key in HEADER_KEYS if not header.get(key)]
     registry = header.get("registry")
     if registry and registry != "none" and registry not in ECOSYSTEMS:
-        errors.append(f"registry '{registry}' is not in ECOSYSTEMS in latest_stable.py")
+        errors.append(f"registry '{registry}' is not in ECOSYSTEMS in utils/registry.py")
     try:
         date.fromisoformat(header.get("verified", ""))
     except ValueError:
@@ -119,12 +118,12 @@ def check_online(text: str) -> tuple[list[str], list[str]]:
     registry = read_header(text).get("registry", "none")
     if registry not in ECOSYSTEMS:
         return [], ["no registry connected, so packages were not looked up"]
-    errors, warnings, unchecked = [], [], []
-    now = datetime.now(timezone.utc)
+    errors: list[str] = []
+    warnings: list[str] = []
+    unchecked: list[str] = []
+    limits = Limits(min_age=0, runtime=None, below=None, now=datetime.now(UTC))
     for name in code_names(table_cells(section(text, "Catalog"), 1)):
-        result = resolve_safely(
-            ECOSYSTEMS[registry], name, min_age=0, runtime=None, below=None, now=now
-        )
+        result = resolve_safely(ECOSYSTEMS[registry], name, limits)
         if result.error:
             errors.append(f"{name}: {result.error}")
             continue
@@ -142,10 +141,19 @@ def check_online(text: str) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def main() -> int:
+@dataclass(frozen=True, slots=True)
+class Options:
+    online: bool
+
+
+def parse_options(argv: Sequence[str]) -> Options:
     parser = argparse.ArgumentParser(description="Check the language catalogs.")
     parser.add_argument("--online", action="store_true", help="look up every catalog package")
-    args = parser.parse_args()
+    return Options(online=bool(parser.parse_args(argv).online))
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    opts = parse_options(sys.argv[1:] if argv is None else argv)
 
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     failed = False
@@ -156,8 +164,9 @@ def main() -> int:
             failed = True
     for path in files:
         text = path.read_text(encoding="utf-8")
-        errors, warnings = check_structure(path, text, skill), []
-        if args.online:
+        errors = check_structure(path, text, skill)
+        warnings: list[str] = []
+        if opts.online:
             online_errors, warnings = check_online(text)
             errors += online_errors
         print(path.name)
@@ -172,4 +181,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

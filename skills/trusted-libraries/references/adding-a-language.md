@@ -20,7 +20,7 @@ The workflow and policies in `SKILL.md` do not depend on the language. A new lan
 
 4. **Register it.** Add a row to the "Languages" table in `SKILL.md`, and add the language and its package manager to the `description` there. Without that, the skill may not load for it.
 
-5. **Connect the registry**, if `scripts/latest_stable.py` does not support it. Add one entry to `ECOSYSTEMS`, and set `registry` in the new file's header to its key. The policy code reads only that entry, so it does not change. The entry needs:
+5. **Connect the registry**, if `scripts/utils/registry.py` does not support it. Add one entry to `ECOSYSTEMS`, and set `registry` in the new file's header to its key. The policy code reads only that entry, so it does not change. The entry needs:
 
    | Part | What to write |
    | --- | --- |
@@ -34,12 +34,14 @@ The workflow and policies in `SKILL.md` do not depend on the language. A new lan
 6. **Check it.**
 
    ```bash
-   python3 scripts/check_catalog.py            # structure and links
-   python3 scripts/check_catalog.py --online   # also every package on its registry
+   cd scripts
+   uv run python -m catalog.check_catalog            # structure and links
+   uv run python -m catalog.check_catalog --online   # also every package on its registry
+   uv run mypy .                                     # if you changed any script
    ```
 
 ## Keeping a catalog current
 
-Run `python3 scripts/check_catalog.py --online` every few months. It reports packages that are missing, deprecated, unmaintained or without a release in 18 months. Review each report by hand, since a finished library can be quiet and healthy. Then update "Known traps" and the `verified` date.
+Run `uv run python -m catalog.check_catalog --online` from `scripts/` every few months. It reports packages that are missing, deprecated, unmaintained or without a release in 18 months. Review each report by hand, since a finished library can be quiet and healthy. Then update "Known traps" and the `verified` date.
 
 Do not write current versions in a catalog. They are out of date within days, and the script looks them up. Do record the versions where something changed, such as when a built-in became stable.

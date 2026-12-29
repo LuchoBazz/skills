@@ -16,6 +16,7 @@ bun.lockb
 __pycache__/
 *.pyc
 .venv/
+.mypy_cache/
 
 # Secrets / local config
 .env
