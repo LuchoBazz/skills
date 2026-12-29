@@ -1,6 +1,9 @@
 ---
 name: cp-slides-maker
 description: Builds interactive lecture slide decks for the cp-slides repository (Docusaurus + React/TSX + Tailwind, single-file decks under src/pages/slides/) in the exact house style: the shared deck chassis, a light/dark theme driven by CSS variables, C++ code highlighting synced with step-by-step animations, and the standard title → sections → checklist → practice structure. Use this skill whenever the user asks to create, add, draft, extend, restyle or convert slides, a deck, a presentation, a lecture, a class or a "clase" / "diapositivas" for any topic in this project (e.g. "make the slides for class 6, BFS and DFS", "add a binary search lecture", "turn these notes into a deck", "add a slide on X to the DP deck", "port this deck to the site"), even if they never mention the skill, React or Docusaurus. Also use it to add or update a class card on the landing page (src/pages/index.tsx), or when a deck looks wrong in dark or light mode.
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # cp-slides-maker

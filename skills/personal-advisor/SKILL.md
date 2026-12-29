@@ -12,6 +12,9 @@ description: >-
   again" or "weekly check-in". Do not use for technical or business-only choices (which
   database, which framework), for building tools such as a budget app or spreadsheet, or
   for simple fact lookups with no personal decision behind them.
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # Personal Advisor

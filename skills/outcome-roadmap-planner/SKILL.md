@@ -1,6 +1,9 @@
 ---
 name: outcome-roadmap-planner
 description: Turns a large, ambitious idea into an incremental plan of usable releases (skateboard → bicycle → car) with feedback checkpoints. Use when the user brings a big idea, large feature, new product or rewrite, says it is too big to build, asks to "break this down", wants a roadmap, MVP or incremental plan, or needs to re-plan after feedback on an existing plan.
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # Outcome Roadmap Planner

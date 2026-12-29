@@ -1,6 +1,9 @@
 ---
 name: trusted-libraries
 description: Choose, install and update third-party dependencies safely. Provides a vetted catalog for JavaScript/TypeScript (npm, pnpm, yarn, bun) and Rust (Cargo), plus rules that apply to any language - standard library first, latest stable version only, no prereleases, lockfile preserved. Use this skill whenever a task adds, suggests, compares, replaces or upgrades a library, package or crate, even if the user never says "library". Typical cases are validation, HTTP calls, dates, logging, IDs, hashing, JWT, CLI parsing, testing, database access, CSV, images or email in a new or existing project, or running npm install, pnpm add or cargo add. Not for choosing a framework or application stack, or for folder structure and architecture.
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # Trusted Libraries

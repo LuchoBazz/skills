@@ -1,6 +1,9 @@
 ---
 name: coding-conventions
 description: The user's personal coding conventions, organized by programming language. Use this skill whenever writing, editing, refactoring, reviewing or scaffolding code in any language, including starting a project, adding a file, fixing a bug, writing tests, or setting up build, lint or formatter config, even if the user does not mention conventions or style. Also use it when the user asks what their conventions say, or wants to add or change a language or a rule.
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # Coding conventions

@@ -3,6 +3,9 @@ name: gh-remote-skills-reader
 description: >-
   Browse and read agent skills straight from a GitHub repository, without cloning or downloading it. Use whenever the user gives a GitHub repo URL, a github.com blob or tree URL, a raw.githubusercontent.com URL or OWNER/REPO and wants to see which skills it has, find one for a task, read or summarise a SKILL.md, look at its references, assets or scripts, compare skills, or use a remote skill without installing it. Also use for a bare link to a SKILL.md, for "what skills are in this repo", "follow the skill at this link", "check this skill before I install it", and when reading a remote skill fails on a rate limit, a private repository, a missing branch or a moved path. Not for installing skills, editing a repository, or reading ordinary source code or docs that are not skills.
 compatibility: Needs network access to github.com and raw.githubusercontent.com, and uv for the bundled script (uv fetches Python 3.12 on first use; the script itself uses only the standard library). api.github.com and the gh CLI are optional.
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # GitHub Remote Skills Reader

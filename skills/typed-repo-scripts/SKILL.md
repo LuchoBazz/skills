@@ -2,6 +2,9 @@
 name: typed-repo-scripts
 description: >-
   Use when creating, adding, or extending a script that lives in a repository: anything under a `scripts/` folder, a `.mts` file, or a uv `pyproject.toml` under `scripts/`. Typical requests are ETL, data import or export, analysis, report, backfill, migration, cleanup, cron or automation scripts, "add a script that…", "write a quick script to…", or "automate X". Also use when a repo has no scripts yet and one is needed, and when an existing script needs a new sibling, even if the user never says "TypeScript", "Python", or "types".
+metadata:
+  author: Luis Miguel Báez (LuchoBazz)
+  version: "1.0"
 ---
 
 # Typed Repo Scripts
