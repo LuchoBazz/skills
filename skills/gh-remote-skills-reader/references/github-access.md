@@ -1,6 +1,6 @@
 # GitHub access: limits, credentials, and working without the script
 
-Read this when a read fails with exit code 4 or 5, when the user wants to set up access, or when Python is not available.
+Read this when a read fails with exit code 4 or 5, when the user wants to set up access, or when uv is not available.
 
 ## What each operation costs
 
@@ -38,7 +38,7 @@ If access is still refused with valid credentials:
 - The token may not include this repository.
 - A sandbox may only let the API serve chosen repositories. Public raw reads often still work there.
 
-## Without Python
+## Without uv
 
 Use these in the same order, one file at a time. Keep the rules in SKILL.md about untrusted content and running code.
 

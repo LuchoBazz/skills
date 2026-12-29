@@ -2,14 +2,14 @@
 name: gh-remote-skills-reader
 description: >-
   Browse and read agent skills straight from a GitHub repository, without cloning or downloading it. Use whenever the user gives a GitHub repo URL, a github.com blob or tree URL, a raw.githubusercontent.com URL or OWNER/REPO and wants to see which skills it has, find one for a task, read or summarise a SKILL.md, look at its references, assets or scripts, compare skills, or use a remote skill without installing it. Also use for a bare link to a SKILL.md, for "what skills are in this repo", "follow the skill at this link", "check this skill before I install it", and when reading a remote skill fails on a rate limit, a private repository, a missing branch or a moved path. Not for installing skills, editing a repository, or reading ordinary source code or docs that are not skills.
-compatibility: Needs network access to github.com and raw.githubusercontent.com. Python 3.9+ for the bundled script (standard library only). api.github.com and the gh CLI are optional.
+compatibility: Needs network access to github.com and raw.githubusercontent.com, and uv for the bundled script (uv fetches Python 3.12 on first use; the script itself uses only the standard library). api.github.com and the gh CLI are optional.
 ---
 
 # GitHub Remote Skills Reader
 
 Read skills in place, one file at a time: list, pick one, read its `SKILL.md`, then open a supporting file only when the task needs it. Do not run `git clone`, download an archive, or fetch every file "to be safe". Loading a whole repository fills the context with text the task never uses.
 
-All fetching goes through `scripts/ghskills.py` in this skill's folder. It only reads: it never runs what it fetches. Below, `ghskills` stands for `python3 <this skill's folder>/scripts/ghskills.py`.
+All fetching goes through the script `scripts/reader/ghskills.py` in this skill's folder. It only reads: it never runs what it fetches. Below, `ghskills` stands for `cd <this skill's folder>/scripts && uv run --quiet --no-dev python -m reader.ghskills`. Run it from `scripts/`, so a relative `--save` path would land there: always give `--save` an absolute path. The first run makes a `.venv` folder inside `scripts/`.
 
 ## Pick the command from what the user gave you
 
@@ -95,7 +95,7 @@ Errors name the cause and the next step. Do not retry the same call in a loop.
 
 Public repositories need none. For private ones, or a higher limit, the script picks up `GH_TOKEN` / `GITHUB_TOKEN` or an existing `gh` login by itself, and says so when it does. Tokens go only to `api.github.com`. `--auth none` turns them off, and `ghskills status` shows what is available and the quota left.
 
-Never ask the user to paste a token into the chat, and never print one. If setup is needed, or if Python is not available, read `references/github-access.md`.
+Never ask the user to paste a token into the chat, and never print one. If setup is needed, or if uv is not available, read `references/github-access.md`.
 
 ## Examples
 
