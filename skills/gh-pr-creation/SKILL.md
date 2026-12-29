@@ -1,5 +1,5 @@
 ---
-name: git-pr-creation
+name: gh-pr-creation
 description: >-
   Create a GitHub pull request for the current work, with branch handling and a context-rich description written from the actual code diff. Checks the current git branch first (asks whether to reuse it or create a new conventional-commit branch like `feat/google-login`; on the default branch it skips the question and creates a new one), commits and pushes, then opens a draft PR with a conventional-commit title (`type(scope): summary`) and a structured description (Summary, Risks / Observations, Validation / Tests, Rollback Plan, Monitoring). Never adds AI attribution. Use whenever the user says "create my PR", "open a PR", "make a pull request", "push this and open a PR", "submit this for review", or finishes a change and wants it up for review, even if they don't say "PR" explicitly.
 ---

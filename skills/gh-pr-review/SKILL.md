@@ -1,5 +1,5 @@
 ---
-name: git-pr-review
+name: gh-pr-review
 description: >-
   Review a GitHub pull request and leave inline comments in a PENDING (draft) review under the user's own GitHub account, using the `agynio/gh-pr-review` gh extension. Fetches the PR metadata and diff, reads surrounding code at the PR's head commit, flags real bugs, security holes, race conditions, edge cases, performance problems and logic errors (no style nitpicks), places each comment on a valid diff line, then summarizes what was added. Never submits, approves or publishes anything: the user edits and submits the review themselves. Use whenever the user says "review PR #123", pastes a GitHub pull request URL, asks to "leave review comments on this PR", "code review this pull request", "draft a review I can submit", "look at my teammate's PR", or wants a PR checked for bugs before they approve it, even if they don't mention pending reviews or the extension. Not for reviewing local uncommitted changes that have no PR.
 ---
