@@ -61,6 +61,31 @@ cd ~/Developer/video-use && uv sync && brew install ffmpeg
 
 ---
 
+## Frontend & Design
+
+### [impeccable](https://github.com/pbakaus/impeccable)
+Design commands plus a rule-based detector that help the agent avoid generic, AI-looking interfaces. Use it when the frontend keeps coming out the same.
+
+**Install:**
+```bash
+# From the project root
+npx impeccable install
+```
+Or in Claude Code: `/plugin marketplace add pbakaus/impeccable`, then install Impeccable from `/plugin`. Pick one method.
+
+---
+
+### [shadcn/ui](https://github.com/shadcn-ui/ui)
+Official agent skill for shadcn/ui. It reads the project's `components.json` and runs `shadcn info --json` so the agent uses the right components, aliases and registry setup.
+
+**Install:**
+```bash
+pnpm dlx skills add shadcn/ui
+```
+Optional MCP server: `pnpm dlx shadcn@latest mcp init --client claude`.
+
+---
+
 ## Developer Experience
 
 ### [agent-skills](https://github.com/addyosmani/agent-skills)
@@ -96,3 +121,35 @@ Agentic skills framework and software development methodology — brainstorming,
 ```text
 /plugin install superpowers@claude-plugins-official
 ```
+
+---
+
+### [find-skills](https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md)
+Discovers and installs skills from the public ecosystem with `npx skills`. Use it when you are not sure a tool already exists for what you need.
+
+**Install:**
+```bash
+npx skills add vercel-labs/skills --skill find-skills
+```
+
+---
+
+### [claude-mem](https://github.com/thedotmack/claude-mem)
+Persistent memory across sessions. It records what the agent does, compresses it, and injects the relevant context into later sessions. Use it when the agent forgets decisions already made.
+
+**Install:**
+```bash
+npx claude-mem install
+```
+Or in Claude Code: `/plugin marketplace add thedotmack/claude-mem`, then `/plugin install claude-mem`. `npm install -g claude-mem` installs only the SDK, not the plugin hooks.
+
+---
+
+### [task-observer](https://github.com/rebelytics/one-skill-to-rule-them-all)
+Meta-skill that watches your sessions and proposes updates to your other skills or new skill candidates. It changes nothing until you approve. Use it once you have several skills and want them to improve over time.
+
+**Install:**
+```bash
+npx skills@1.8.1 add rebelytics/one-skill-to-rule-them-all --skill task-observer
+```
+Or in Claude Code: `/plugin marketplace add rebelytics/one-skill-to-rule-them-all`, then `/plugin install task-observer@one-skill-to-rule-them-all`. Installing the files alone under-triggers: Claude Code also needs the session-start hook and the activation block in `CLAUDE.md` described in its README. Licensed CC BY 4.0.
