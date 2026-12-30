@@ -85,6 +85,17 @@ skills/
 
 ---
 
+## Prerequisites
+
+You don't need anything to use the skills. To run the helper scripts, you need:
+
+- **TypeScript scripts** (`cp-slides-maker`): Node.js ≥ 22.18 → `npm install`, `npm test`
+- **Python scripts** (`trusted-libraries`, `gh-remote-skills-reader`): Python ≥ 3.12 and [uv](https://docs.astral.sh/uv/) → `uv sync`, `uv run python -m unittest discover -s tests -t .`
+
+Run the commands from each script folder. Versions aren't pinned, so check them with `node -v` and `uv run python -V` (the macOS system Python 3.9 won't work).
+
+---
+
 ## License
 
 [MIT](LICENSE)

@@ -18,8 +18,8 @@ Personal collection of AI agent skills and subagents, following the [Agent Skill
 - Scripts live in `scripts/` as a typed project (`package.json` + `tsconfig.json`, or `pyproject.toml` + `uv.lock`).
 
 ## Commands
-- TypeScript scripts (e.g. `skills/cp-slides-maker/scripts`): `npm run typecheck`
-- Python scripts (e.g. `skills/trusted-libraries/scripts`): `uv run mypy .` (strict mode in `pyproject.toml`)
+- TypeScript scripts (e.g. `skills/cp-slides-maker/scripts`): `npm run typecheck`, `npm test` (built-in `node:test`)
+- Python scripts (e.g. `skills/trusted-libraries/scripts`): `uv run mypy .` (strict mode in `pyproject.toml`), `uv run python -m unittest discover -s tests -t .` (stdlib `unittest`, tests in `scripts/tests/`)
 
 ## Rules
 - Start new skills from `template/SKILL.md`.
