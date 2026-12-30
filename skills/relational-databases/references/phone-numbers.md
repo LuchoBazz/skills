@@ -39,8 +39,13 @@ Store every phone number in **E.164**: `+`, then the country code and number, di
 |---|---|
 | Node.js / TypeScript | `awesome-phonenumber` |
 | Go | `github.com/nyaruka/phonenumbers/v2` |
+| Python | `phonenumbers` ([python-phonenumbers](https://github.com/daviddrysdale/python-phonenumbers)) |
+| Rust | `phonenumber` ([crate](https://crates.io/crates/phonenumber)) |
+| Kotlin (JVM) | `com.googlecode.libphonenumber:libphonenumber` |
+| Kotlin (Android) | `io.michaelrocks:libphonenumber-android` |
+| Ruby | `phonelib` ([gem](https://github.com/daddyz/phonelib)) |
 
-Both are based on Google's libphonenumber. **Rust, Python, and Ruby have no approved library.** In those projects, stop and tell the user that they need the platform team's approval before you add one.
+All are based on, or ports of, Google's libphonenumber. **Any other language has no approved library.** In those projects, stop and tell the user that they need the platform team's approval before you add one.
 
 ```ts
 import { parsePhoneNumber } from 'awesome-phonenumber';
