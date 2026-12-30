@@ -1,7 +1,7 @@
 ---
 name: relational-databases
 description: >-
-  Guides schema design, migrations, indexing, caching, transactions, and code review for relational databases (PostgreSQL, SQLite, MySQL/MariaDB) in TypeScript/NestJS, Rust/SQLx, Python, and Ruby projects. Use whenever the user designs or reviews a schema, writes DDL or a migration, chooses a primary key (UUIDv7, BIGINT, public_id), adds an index, investigates a slow query, Seq Scan, or N+1, deals with locking, deadlocks, a transaction, or an isolation level, adds caching, an outbox, or a connection pool, or stores money, phone numbers, dates, or enums. Also use for schema review of any PR that touches SQL, TypeORM, MikroORM, Drizzle, Kysely, or SQLx, even if the user only says "add a column" or "create a table".
+  Guides schema design, migrations, indexing, caching, transactions, and code review for relational databases (PostgreSQL, SQLite, MySQL/MariaDB) in TypeScript/NestJS, Rust/SQLx, Python, and Ruby projects. Use whenever the user designs or reviews a schema, writes DDL or a migration, chooses a primary key (UUIDv7, BIGINT, public_id), adds an index, investigates a slow query, Seq Scan, or N+1, deals with locking, deadlocks, a transaction, or an isolation level, adds caching, an outbox, or a connection pool, or stores money, phone numbers, dates, or enums. Also use for schema review of any PR that touches SQL, TypeORM, MikroORM, Drizzle, Kysely, SQLx, or Active Record, even if the user only says "add a column" or "create a table".
 ---
 
 # Relational databases
@@ -40,7 +40,8 @@ Ask the user only if the engine, or a version that changes the output, is still 
 | [migrations/safe-migrations.md](references/migrations/safe-migrations.md) | Any migration on a table that already has data |
 | [migrations/typescript-nestjs.md](references/migrations/typescript-nestjs.md) | TypeORM, MikroORM, Drizzle, or Kysely |
 | [migrations/rust-sqlx.md](references/migrations/rust-sqlx.md) | SQLx on PostgreSQL or SQLite |
-| [migrations/framework-template.md](references/migrations/framework-template.md) | A framework with no guide yet (Alembic, Django, Rails, Sequel) |
+| [migrations/ruby-rails.md](references/migrations/ruby-rails.md) | Rails with Active Record on PostgreSQL or SQLite |
+| [migrations/framework-template.md](references/migrations/framework-template.md) | A framework with no guide yet (Alembic, Django, Sequel) |
 | [engines/postgresql.md](references/engines/postgresql.md) | PostgreSQL: lock levels, types, `JSONB`, statistics tools, version differences |
 | [engines/sqlite.md](references/engines/sqlite.md) | SQLite: pragmas, affinity, `ALTER TABLE` limits, single writer |
 | [engines/engine-template.md](references/engines/engine-template.md) | MySQL, MariaDB, SQL Server, or another engine |

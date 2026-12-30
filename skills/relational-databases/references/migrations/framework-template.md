@@ -1,6 +1,6 @@
 # Framework template
 
-Use this to add a framework, such as Alembic, Django, Rails, or Sequel. If a project uses one with no guide yet, apply [safe-migrations.md](safe-migrations.md), answer the questions below from the framework's official documentation, and tell the user which answers you could not confirm.
+Use this to add a framework, such as Alembic, Django, or Sequel. If a project uses one with no guide yet, apply [safe-migrations.md](safe-migrations.md), answer the questions below from the framework's official documentation, and tell the user which answers you could not confirm.
 
 Create `references/migrations/<language>-<framework>.md`, write **only the differences** from the shared rules, and add a row to the table in [SKILL.md](../../SKILL.md#references).
 
